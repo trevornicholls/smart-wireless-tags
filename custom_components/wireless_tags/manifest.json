@@ -1,0 +1,14 @@
+{
+  "domain": "wireless_tags",
+  "name": "Smart Wireless Tags",
+  "codeowners": [
+    "@trevornicholls"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/trevornicholls/smart-wireless-tags#readme",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/trevornicholls/smart-wireless-tags/issues",
+  "requirements": [],
+  "version": "0.2.19"
+}

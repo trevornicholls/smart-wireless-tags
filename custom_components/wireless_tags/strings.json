@@ -1,0 +1,466 @@
+{
+  "title": "Smart Wireless Tags",
+  "config": {
+    "step": {
+      "account": {
+        "title": "Connect Smart Wireless Tags",
+        "description": "{account_advice} Sessions on a shared manager may interact. Cancel if unsure. This integration only reads vendor data. HA stores your sign-in in the config entry. Protect HA storage and backups.",
+        "data": {
+          "username": "Username or email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The service rejected the saved sign-in. Enter new credentials for the same Wireless Tags account. Home Assistant checks them before saving.",
+        "data": {
+          "username": "Username or email",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Update sign-in or switch accounts",
+        "description": "Leave the box clear to update this account. Tick it to compare another account.\n\n**Checking or switching interrupts cloud updates. Short events may be missed.** The saved account reconnects during review if available.",
+        "data": {
+          "username": "Username or email",
+          "password": "Password",
+          "change_account": "Switch account and preview tags"
+        }
+      },
+      "confirm_switch": {
+        "title": "Review the account change",
+        "description": "Scroll through the tags. Tick the final box to switch accounts. Submitting with the box clear cancels the change.\n\n**Switching interrupts cloud updates. Short events may be missed.**\n\n{inventory}\n\nHome Assistant rechecks access before switching. Keep unavailable tags to preserve mappings and preferences. You can hide or disable them.\n\nDeleting a device only removes it from Home Assistant. Accessible tags can return, but their IDs, settings and history links may be lost.",
+        "data": {
+          "confirm": "Switch accounts and keep unavailable tags in Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The service rejected sign-in. Check your username or email and password.",
+      "sign_in": "Check your email and password. The service may also be temporarily unavailable.",
+      "expired": "The session was refused. Check for competing clients.",
+      "rate_limited": "Service rate limit reached. Wait before trying again.",
+      "cannot_connect": "Check connectivity and the vendor service before trying again.",
+      "route": "Unexpected service route. Stop and review the configuration.",
+      "legacy": "Another custom Wireless Tags client (wirelesstags) was detected. Check that integration before continuing.",
+      "wrong_account": "This sign-in does not match the expected account. To change accounts, use Reconfigure and choose Switch account.",
+      "forbidden": "Access denied. Check account permissions.",
+      "invalid_response": "Could not verify the service response. Check account details and service availability.",
+      "busy": "A refresh, sign-in or recovery is in progress. Wait for it to finish before submitting again.",
+      "inventory_changed": "Inventory or permissions changed. Review the updated comparison and confirm again."
+    },
+    "abort": {
+      "active_legacy": "Another custom Wireless Tags client (wirelesstags) was detected. Check that integration before continuing.",
+      "already_configured": "Wireless Tags is already configured.",
+      "reauth_successful": "Account authenticated again.",
+      "reconfigure_successful": "Sign-in updated.",
+      "already_in_progress": "Setup is already in progress.",
+      "disabled": "This entry is disabled.",
+      "changed": "The entry changed. Open the current entry and try again.",
+      "cancelled": "Account change cancelled. Saved credentials are unchanged.",
+      "switch_successful": "Account changed. Check the Wireless Tags devices and their availability."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Contact monitoring",
+        "description": "Choose the account default or override it for one tag. Recording and upload intervals can differ.",
+        "data": {
+          "scope": "Apply to"
+        }
+      },
+      "limit": {
+        "title": "Maximum contact silence",
+        "description": "{scope} · Enter 1–525600 minutes. Zero removes a tag override or leaves the account without a default. Choose a limit that allows for buffering. This changes only Home Assistant.",
+        "data": {
+          "minutes": "Maximum silence (minutes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_limit": "Enter a whole number from 0 to 525600."
+    }
+  },
+  "common": {
+    "advice": "Use a separate account if another Wireless Tags client is running.",
+    "core_advice": "Core Wireless Tags records detected. If Core is running, use a different account. This integration cannot compare Core credentials.",
+    "diagnostic_title": "Wireless Tags diagnostic",
+    "diagnostic": "Stage {stage} · HTTP {status} · {reason}",
+    "account_default": "Account default",
+    "unknown_manager": "Unknown manager",
+    "retained": "Retained or returning ({count})",
+    "new": "New ({count})",
+    "denied": "Inaccessible · read denied ({count})",
+    "unconfirmed": "Unavailable · access unconfirmed ({count})",
+    "renamed": "{old} → {new}",
+    "discovery": "Discovery: {coverage}. Readable managers: {total}. Limited: {limited}. Unknown access: {unknown}. Denied managers: {denied}.",
+    "incomplete": "Discovery may be incomplete. Tags stay unavailable until identity and access are verified.",
+    "scope_scope_unknown": "Scope unknown",
+    "scope_partial": "Partial",
+    "scope_groups_received": "Groups received",
+    "scope_empty_groups": "Empty groups",
+    "scope_no_managers_returned": "No managers returned",
+    "manager_offline": "Wireless Tags · Manager offline",
+    "manager_online": "Wireless Tags · Manager online again",
+    "late": "Wireless Tags · No recent contact reported",
+    "recovered": "Wireless Tags · New contact reported",
+    "legacy": "Another custom Wireless Tags client (wirelesstags) was detected. Check that integration before continuing.",
+    "forbidden": "Check access permissions before reloading.",
+    "paused": "Check the integration diagnostics before reloading.",
+    "paused_title": "Wireless Tags paused"
+  },
+  "exceptions": {
+    "disabled": {
+      "message": "Wireless Tags entry is disabled."
+    },
+    "competing": {
+      "message": "Another custom Wireless Tags client was detected."
+    },
+    "duplicate": {
+      "message": "Review duplicate Wireless Tags entries before signing in."
+    },
+    "auth": {
+      "message": "Wireless Tags credentials rejected"
+    },
+    "unavailable": {
+      "message": "Wireless Tags temporarily unavailable"
+    },
+    "stopped": {
+      "message": "Wireless Tags setup stopped: {reason}"
+    },
+    "cancelled": {
+      "message": "Wireless Tags setup cancelled"
+    },
+    "polling": {
+      "message": "Wireless Tags polling unavailable"
+    },
+    "refresh": {
+      "message": "Wireless Tags {status}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal": {
+        "name": "Signal strength"
+      },
+      "interval": {
+        "name": "Reporting interval"
+      },
+      "voltage": {
+        "name": "Battery voltage"
+      },
+      "battery_threshold": {
+        "name": "Low battery threshold"
+      },
+      "monitoring_mode": {
+        "name": "Monitoring role"
+      },
+      "event_code": {
+        "name": "Vendor event state"
+      },
+      "record_status": {
+        "name": "Vendor record status",
+        "state": {
+          "offline": "Offline",
+          "advanced": "Advanced",
+          "repeated": "Repeated",
+          "replay": "Replay"
+        }
+      },
+      "tx": {
+        "name": "Relative transmit power"
+      },
+      "coverage": {
+        "name": "Inventory coverage"
+      },
+      "access": {
+        "name": "Account type"
+      },
+      "last_contact": {
+        "name": "Vendor last contact marker",
+        "state_attributes": {
+          "maximum_silence_min": {
+            "name": "Maximum silence (minutes)"
+          },
+          "limit_source": {
+            "name": "Limit source"
+          },
+          "record_status": {
+            "name": "Vendor record status"
+          },
+          "service_available": {
+            "name": "Service available"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "basis": {
+            "name": "Basis"
+          }
+        }
+      },
+      "contact_status": {
+        "name": "Contact status",
+        "state_attributes": {
+          "maximum_silence_min": {
+            "name": "Maximum silence (minutes)"
+          },
+          "limit_source": {
+            "name": "Limit source"
+          },
+          "record_status": {
+            "name": "Vendor record status"
+          },
+          "service_available": {
+            "name": "Service available"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "basis": {
+            "name": "Basis"
+          }
+        }
+      },
+      "contact_age": {
+        "name": "Last contact age",
+        "state_attributes": {
+          "maximum_silence_min": {
+            "name": "Maximum silence (minutes)"
+          },
+          "limit_source": {
+            "name": "Limit source"
+          },
+          "record_status": {
+            "name": "Vendor record status"
+          },
+          "service_available": {
+            "name": "Service available"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "basis": {
+            "name": "Basis"
+          }
+        }
+      },
+      "buffering": {
+        "name": "Buffering indication"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "inventory": {
+        "name": "Wireless Tags inventory coverage",
+        "state_attributes": {
+          "issues": {
+            "name": "Issues"
+          },
+          "manager_statuses": {
+            "name": "Manager statuses"
+          }
+        }
+      },
+      "ha_refresh": {
+        "name": "Wireless Tags last HA refresh",
+        "state_attributes": {
+          "integration_mode": {
+            "name": "Integration mode"
+          },
+          "automatic_updates": {
+            "name": "Automatic updates"
+          },
+          "session": {
+            "name": "Session"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          }
+        }
+      },
+      "temperature": {
+        "name": "Latest reported temperature",
+        "state_attributes": {
+          "quality": {
+            "name": "Quality"
+          },
+          "basis": {
+            "name": "Basis"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "contact_status": {
+            "name": "Contact status"
+          }
+        }
+      },
+      "reported_temperature": {
+        "name": "Snapshot temperature (age unverified)",
+        "state_attributes": {
+          "quality": {
+            "name": "Quality"
+          },
+          "basis": {
+            "name": "Basis"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "contact_status": {
+            "name": "Contact status"
+          }
+        }
+      },
+      "temperature_quality": {
+        "name": "Temperature quality",
+        "state": {
+          "reported": "Reported",
+          "missing": "Missing",
+          "invalid": "Invalid",
+          "conflict": "Conflict",
+          "offline": "Offline",
+          "replay": "Replay"
+        }
+      },
+      "humidity": {
+        "name": "Latest reported humidity",
+        "state_attributes": {
+          "quality": {
+            "name": "Quality"
+          },
+          "basis": {
+            "name": "Basis"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "contact_status": {
+            "name": "Contact status"
+          }
+        }
+      },
+      "reported_humidity": {
+        "name": "Snapshot humidity (age unverified)",
+        "state_attributes": {
+          "quality": {
+            "name": "Quality"
+          },
+          "basis": {
+            "name": "Basis"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "contact_status": {
+            "name": "Contact status"
+          }
+        }
+      },
+      "humidity_quality": {
+        "name": "Humidity quality",
+        "state": {
+          "reported": "Reported",
+          "missing": "Missing",
+          "invalid": "Invalid",
+          "conflict": "Conflict",
+          "offline": "Offline",
+          "replay": "Replay"
+        }
+      },
+      "illuminance": {
+        "name": "Latest reported illuminance",
+        "state_attributes": {
+          "quality": {
+            "name": "Quality"
+          },
+          "basis": {
+            "name": "Basis"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "contact_status": {
+            "name": "Contact status"
+          }
+        }
+      },
+      "reported_illuminance": {
+        "name": "Snapshot illuminance (age unverified)",
+        "state_attributes": {
+          "quality": {
+            "name": "Quality"
+          },
+          "basis": {
+            "name": "Basis"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "contact_status": {
+            "name": "Contact status"
+          }
+        }
+      },
+      "illuminance_quality": {
+        "name": "Illuminance quality",
+        "state": {
+          "reported": "Reported",
+          "missing": "Missing",
+          "invalid": "Invalid",
+          "conflict": "Conflict",
+          "offline": "Offline",
+          "replay": "Replay"
+        }
+      }
+    },
+    "binary_sensor": {
+      "stale_contact": {
+        "name": "Stale contact",
+        "state_attributes": {
+          "maximum_silence_min": {
+            "name": "Maximum silence (minutes)"
+          },
+          "limit_source": {
+            "name": "Limit source"
+          },
+          "record_status": {
+            "name": "Vendor record status"
+          },
+          "service_available": {
+            "name": "Service available"
+          },
+          "measurement_age": {
+            "name": "Measurement age"
+          },
+          "basis": {
+            "name": "Basis"
+          }
+        }
+      },
+      "online": {
+        "name": "Online"
+      },
+      "presence": {
+        "name": "In range"
+      },
+      "out_of_range": {
+        "name": "Out of range"
+      },
+      "low_battery": {
+        "name": "Low battery"
+      },
+      "opening": {
+        "name": "Reported opening"
+      },
+      "motion": {
+        "name": "Reported motion"
+      },
+      "armed": {
+        "name": "Monitoring armed"
+      }
+    }
+  }
+}
