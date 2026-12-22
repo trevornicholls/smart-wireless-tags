@@ -1,5 +1,11 @@
 # Changes in Smart Wireless Tags
 
+## 0.2.20 · Marketplace Quick Start
+
+- Added a six-step Quick Start to the README displayed in Marketplace.
+- Updated the installation guide with the verified migration from manual 0.2.18 to Marketplace-managed 0.2.19 and a warning about whole-folder replacement.
+- Only the version number changed in the component. Existing users can keep their current setup.
+
 ## 0.2.19 · First public release
 
 Requires Home Assistant Core 2026.12.3 or later. Read the [upgrade checklist](INSTALLATION.md#upgrade-in-place) before updating.

@@ -2,7 +2,7 @@
 
 See when a tag last reported, check its battery and follow changes in Home Assistant. Smart Wireless Tags is an independent community integration for CAO Gadgets Wireless Sensor Tags. It has no affiliation with the manufacturer or Home Assistant.
 
-**0.2.19 · Home Assistant Core 2026.12.3 or later · English interface**
+**0.2.20 · Home Assistant Core 2026.12.3 or later · English interface**
 
 [Quick Start](#quick-start) · [What changed](CHANGELOG.md) · [Get help](SUPPORT.md) · [Report a security concern](SECURITY.md)
 
