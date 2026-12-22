@@ -1,6 +1,6 @@
 # Changes in Smart Wireless Tags
 
-## 0.2.19 · Release candidate
+## 0.2.19 · First public release
 
 Requires Home Assistant Core 2026.12.3 or later. Read the [upgrade checklist](INSTALLATION.md#upgrade-in-place) before updating.
 
@@ -9,6 +9,6 @@ Requires Home Assistant Core 2026.12.3 or later. Read the [upgrade checklist](IN
 - English sign-in guidance, password field hints and account switch confirmation are clearer. Checking another account can interrupt updates even if you cancel the change.
 - New setup uses **Smart Wireless Tags**. Existing entry titles can still display **Wireless Tags**. The integration domain remains `wireless_tags`.
 
-The proposed release layout includes the licence and attribution notice inside the component folder as well as at the repository root. This layout awaits installation testing.
+A fresh installation through the [Marketplace custom link](INSTALLATION.md#marketplace-installation) on Core 2026.12.3 preserved all 27 component files, including LICENSE and NOTICE, across a restart. The test stopped at the Wireless Tags sign-in form.
 
-Fresh local installation and upgrades from 0.2.18 and 0.2.19b0 were checked on isolated Core 2026.12.3 with simulated service responses. The checks covered restart, account changes, entity continuity, dashboard references and recorded history. They do not establish live cloud or Marketplace compatibility.
+Fresh local installation and upgrades from 0.2.18 and 0.2.19b0 were checked on isolated Core 2026.12.3 with simulated service responses. The checks covered restart, account changes, entity continuity, dashboard references and recorded history. Live cloud behaviour, migration of a configured manual installation and Marketplace-managed version updates remain unverified.

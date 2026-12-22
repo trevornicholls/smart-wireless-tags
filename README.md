@@ -2,7 +2,7 @@
 
 See when a tag last reported, check its battery and follow changes in Home Assistant. Smart Wireless Tags is an independent community integration for CAO Gadgets Wireless Sensor Tags. It has no affiliation with the manufacturer or Home Assistant.
 
-**0.2.19 release candidate · Home Assistant Core 2026.12.3 or later · English interface**
+**0.2.19 · Home Assistant Core 2026.12.3 or later · English interface**
 
 [Install or upgrade](INSTALLATION.md) · [What changed](CHANGELOG.md) · [Get help](SUPPORT.md) · [Report a security concern](SECURITY.md)
 
@@ -25,7 +25,9 @@ Available information depends on the hardware, monitoring mode, account permissi
 
 ## Installation status
 
-The planned route is a custom link in the Home Assistant Marketplace. No default catalogue listing is assumed. Local installation and upgrades were checked on isolated Core 2026.12.3 with simulated cloud responses. The Marketplace route, later Core versions and live service behaviour remain unverified for this candidate.
+For a new installation, use [Marketplace → Add from link](INSTALLATION.md#marketplace-installation). We verified installation of 0.2.19 and restart on Home Assistant Core 2026.12.3 with GitHub connected. The test stopped at the Wireless Tags sign-in screen. Managed updates and later Core versions remain untested.
+
+**Already installed manually?** Follow the [upgrade checklist](INSTALLATION.md#upgrade-in-place). Marketplace can replace the entire component folder, including files you added.
 
 ## Artwork and licence
 

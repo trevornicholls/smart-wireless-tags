@@ -11,18 +11,20 @@ Use Home Assistant Core **2026.12.3 or later**. Only 2026.12.3 was tested. Check
 3. Moving from a different integration requires a plan for entities, dashboards, automations and history. These do not transfer automatically. If you already have `wireless_tags`, [upgrade in place](#upgrade-in-place).
 4. Choose a time when you can tolerate interrupted updates. Arrange independent monitoring for anything important. Proceed only if you accept the cloud connection and storage of credentials in Home Assistant.
 
-## Planned Marketplace installation
+## Marketplace installation
 
-The [Home Assistant Marketplace guide](https://www.home-assistant.io/integrations/marketplace/) explains custom repositories and GitHub access. These steps require the public repository and have yet to be tested for this integration.
+The [Home Assistant Marketplace guide](https://www.home-assistant.io/integrations/marketplace/) explains custom repositories and GitHub access. We verified a fresh installation of 0.2.19 on Core 2026.12.3 with GitHub connected. All 27 component files matched the release before and after restart.
 
-1. Open **Settings → Marketplace → Add from link**. Connect GitHub when prompted. This connection is for software downloads and updates.
-2. Enter `https://github.com/trevornicholls/smart-wireless-tags` and select **Add**. If asked for the type, choose **Integration** and select **Add** again.
-3. Open the repository in Marketplace. Check the owner, version and release notes, select **Install** and follow any restart prompt. If the expected release is missing, stop and check the repository and GitHub connection.
-4. Continue with [Connect your account](#connect-your-account). Installing files alone does not connect any tags.
+**Existing manual installation?** Keep using the [same installation method](#upgrade-in-place). Marketplace can replace the entire `custom_components/wireless_tags` folder and remove any extra files inside it. Before any change, save the complete folder outside `custom_components` as well as backing up Home Assistant. Migration of a configured installation has not been verified.
+
+1. Open **Settings → Marketplace → Add from link**. Read the community software warning and continue only if you accept the risks.
+2. Enter `https://github.com/trevornicholls/smart-wireless-tags` and select **Add**. Connect GitHub if prompted. This is separate from your Wireless Tags account. If asked for the type, choose **Integration** and select **Add** again.
+3. Open the repository in Marketplace. Confirm the owner is **trevornicholls** and the integration is **Smart Wireless Tags**. Review the version and release notes, select **Install** and follow any restart prompt. If the expected release is missing, stop and check the repository and GitHub connection.
+4. The Wireless Tags sign-in form may open immediately. If it does, start at step 2 of [Connect your account](#connect-your-account). Otherwise start at step 1.
 
 ## Local installation for a test instance
 
-The isolated checks used the component files directly. The revised download layout below still needs installation testing. Use the source archive for a published release or a verified component ZIP supplied with that release. Verify any supplied checksums before copying.
+These manual steps are separate from the verified Marketplace installation. Use the source archive for a published release or a verified component ZIP supplied with that release. Verify any supplied checksums before copying.
 
 1. Extract into a temporary directory. Find `custom_components/wireless_tags/manifest.json` in the extracted source.
 2. Copy just the complete `wireless_tags` directory into `custom_components` inside the Home Assistant configuration directory. Check for one copy at `custom_components/wireless_tags/manifest.json`, with the matching version.
@@ -47,7 +49,7 @@ To compare a different account, select **Switch account and preview tags**. **Ev
 ## Upgrade in place
 
 1. Read the [changelog](CHANGELOG.md) and make a recoverable backup. Keep your existing entry, devices and entity IDs. An existing title may still say **Wireless Tags**.
-2. Use the same installation method. For Marketplace, review the offered update and follow any restart request. For a manual installation, replace only the complete `custom_components/wireless_tags` folder with the verified new copy and restart. Avoid merging versions. Switching a manual install to Marketplace management is unverified.
+2. Use the same installation method. For Marketplace, review the offered update and follow any restart request. For a manual installation, replace only the complete `custom_components/wireless_tags` folder with the verified new copy and restart. Avoid merging versions. A Marketplace update from one published version to another has not yet been tested.
 3. Check the version, sign-in, device names, monitoring limits, entity IDs, history and dashboard references. Check for a newer tag report and normal updates. If anything is missing, keep the entry and [troubleshoot](SUPPORT.md) before deleting anything.
 
 ## Recovery and removal
