@@ -15,7 +15,7 @@ Use Home Assistant Core **2026.12.3 or later**. Only 2026.12.3 was tested. Check
 
 The [Home Assistant Marketplace guide](https://www.home-assistant.io/integrations/marketplace/) explains custom repositories and GitHub access. We verified a fresh installation of 0.2.19 on Core 2026.12.3 with GitHub connected. All 27 component files matched the release before and after restart.
 
-**Existing manual installation?** Keep using the [same installation method](#upgrade-in-place). Marketplace can replace the entire `custom_components/wireless_tags` folder and remove any extra files inside it. Before any change, save the complete folder outside `custom_components` as well as backing up Home Assistant. Migration of a configured installation has not been verified.
+**Existing manual installation?** Keep using the [same installation method](#upgrade-in-place). Marketplace can replace the entire `custom_components/wireless_tags` folder and remove any extra files inside it. Before any change, save the complete folder outside `custom_components` as well as backing up Home Assistant. We verified one migration of Smart Wireless Tags from manual 0.2.18 to Marketplace-managed 0.2.19 on Core 2026.12.3. The existing configuration entry, devices and active entity IDs were preserved.
 
 1. Open **Settings → Marketplace → Add from link**. Read the community software warning and continue only if you accept the risks.
 2. Enter `https://github.com/trevornicholls/smart-wireless-tags` and select **Add**. Connect GitHub if prompted. This is separate from your Wireless Tags account. If asked for the type, choose **Integration** and select **Add** again.

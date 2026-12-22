@@ -4,7 +4,20 @@ See when a tag last reported, check its battery and follow changes in Home Assis
 
 **0.2.19 · Home Assistant Core 2026.12.3 or later · English interface**
 
-[Install or upgrade](INSTALLATION.md) · [What changed](CHANGELOG.md) · [Get help](SUPPORT.md) · [Report a security concern](SECURITY.md)
+[Quick Start](#quick-start) · [What changed](CHANGELOG.md) · [Get help](SUPPORT.md) · [Report a security concern](SECURITY.md)
+
+## Quick Start
+
+**Already using Smart Wireless Tags?** See the [upgrade checklist](INSTALLATION.md#upgrade-in-place) first.
+
+1. Open **Settings → Marketplace → Add from link**.
+2. Enter `https://github.com/trevornicholls/smart-wireless-tags` and select **Add**.
+3. Connect GitHub if prompted. Choose **Integration** if asked for the repository type.
+4. Find **Smart Wireless Tags** by **trevornicholls**, select **Install** and restart Home Assistant if prompted.
+5. If the sign-in form hasn't opened automatically, go to **Settings → Devices & services → Add integration → Smart Wireless Tags**.
+6. Sign in with your Wireless Tags account.
+
+See the [full installation guide](https://github.com/trevornicholls/smart-wireless-tags/blob/main/INSTALLATION.md) for manual installation, upgrades and recovery.
 
 ## What you can see
 
@@ -25,7 +38,7 @@ Available information depends on the hardware, monitoring mode, account permissi
 
 ## Installation status
 
-For a new installation, use [Marketplace → Add from link](INSTALLATION.md#marketplace-installation). We verified installation of 0.2.19 and restart on Home Assistant Core 2026.12.3 with GitHub connected. The test stopped at the Wireless Tags sign-in screen. Managed updates and later Core versions remain untested.
+For a new installation, use [Marketplace → Add from link](INSTALLATION.md#marketplace-installation). We verified installation of 0.2.19 and restart on Home Assistant Core 2026.12.3 with GitHub connected. We also verified one migration from a configured manual installation of 0.2.18 to Marketplace-managed 0.2.19. Managed updates and later Core versions remain untested.
 
 **Already installed manually?** Follow the [upgrade checklist](INSTALLATION.md#upgrade-in-place). Marketplace can replace the entire component folder, including files you added.
 
