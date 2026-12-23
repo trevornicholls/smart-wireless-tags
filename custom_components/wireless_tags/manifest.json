@@ -1,6 +1,9 @@
 {
   "domain": "wireless_tags",
   "name": "Smart Wireless Tags",
+  "categories": [
+    "sensors"
+  ],
   "codeowners": [
     "@trevornicholls"
   ],
@@ -10,5 +13,5 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/trevornicholls/smart-wireless-tags/issues",
   "requirements": [],
-  "version": "0.2.20"
+  "version": "0.2.21"
 }

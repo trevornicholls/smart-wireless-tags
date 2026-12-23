@@ -2,7 +2,9 @@
 
 See when a tag last reported, check its battery and follow changes in Home Assistant. Smart Wireless Tags is an independent community integration for CAO Gadgets Wireless Sensor Tags. It has no affiliation with the manufacturer or Home Assistant.
 
-**0.2.20 · Home Assistant Core 2026.12.3 or later · English interface**
+**0.2.21 · Home Assistant Core 2026.11.0 or later · English interface**
+
+Set up Smart Wireless Tags in the Home Assistant interface. No YAML is required. If you use Core 2026.11, choose release 0.2.21 or later and check its requirements. Release 0.2.20 requires Core 2026.12.3 or later.
 
 [Quick Start](#quick-start) · [What changed](CHANGELOG.md) · [Get help](SUPPORT.md) · [Report a security concern](SECURITY.md)
 
@@ -33,14 +35,20 @@ Available information depends on the hardware, monitoring mode, account permissi
 ## Before you connect
 
 - You need internet access, a Tag Manager and a Wireless Tags account with read access. This integration reads the vendor cloud and leaves device settings to the vendor app. Your account may have wider permissions.
-- Home Assistant stores the sign-in details. Protect its storage and backups. Check for other clients before signing in because sessions can interfere.
+- Home Assistant stores the sign-in details. Protect its storage and backups. If the built-in Wireless Sensor Tags integration is running, use a different account. Even separate accounts on one manager can interfere. [Check other clients](INSTALLATION.md#using-more-than-one-client) before signing in.
 - Cloud push and periodic checks can miss changes. If a door opens and closes during a gap, the next reading may show only the closed state. A stale, unknown or unavailable reading cannot confirm a safe condition. Keep independent safeguards for critical uses.
 
 ## Installation status
 
-For a new installation, use [Marketplace → Add from link](INSTALLATION.md#marketplace-installation). We verified installation of 0.2.19 and restart on Home Assistant Core 2026.12.3 with GitHub connected. We also verified one migration from a configured manual installation of 0.2.18 to Marketplace-managed 0.2.19. Managed updates and later Core versions remain untested.
+We tested direct installation and restart of 0.2.21 on Core 2026.11.0 and 2026.12.3 using simulated service responses. We also checked a direct upgrade from 0.2.20 on 2026.12.3. See [compatibility and test coverage](INSTALLATION.md#check-compatibility-first) for the limits of these checks.
+
+On Core 2026.12.3 we verified a fresh installation of 0.2.19 through [Marketplace](INSTALLATION.md#marketplace-installation), a migration from manual 0.2.18 to Marketplace 0.2.19 and a managed update from 0.2.19 to 0.2.20. We used **Refresh information** to find that update. Scheduled discovery and later Core versions remain unverified.
 
 **Already installed manually?** Follow the [upgrade checklist](INSTALLATION.md#upgrade-in-place). Marketplace can replace the entire component folder, including files you added.
+
+## How this integration was developed
+
+AI coding tools helped implement the specification under Trevor Nicholls’ direction. Trevor oversees verification and decides when to release each version.
 
 ## Artwork and licence
 

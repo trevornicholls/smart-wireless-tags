@@ -1,11 +1,13 @@
 """Read-only Wireless Tags cloud push and reconciliation."""
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP, Platform
+from homeassistant.helpers import config_validation as cv
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryError, ConfigEntryNotReady
 
 from .legacy import DOMAIN, competing, note_platforms
 from .runtime import Runtime, storage
 from .account import remove_device as async_remove_config_entry_device
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]
 
 

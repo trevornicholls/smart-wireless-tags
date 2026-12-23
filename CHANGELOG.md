@@ -1,5 +1,15 @@
 # Changes in Smart Wireless Tags
 
+## 0.2.21 · Support for Core 2026.11.0
+
+- The minimum supported Home Assistant Core version is now **2026.11.0**. Release 0.2.20 still requires Core 2026.12.3 or later.
+- Smart Wireless Tags now declares the Sensors category and confirms that setup uses the Home Assistant interface without YAML. Keep your existing entry, contact settings and entity IDs.
+- The installation guide explains how to check for other clients, protect local files and distinguish moving to Marketplace from updating an existing Marketplace installation.
+
+We tested direct setup and restart with simulated service responses on Core 2026.11.0 and 2026.12.3, including a direct upgrade from 0.2.20 on 2026.12.3. November Marketplace checks covered release eligibility only. See [test coverage](INSTALLATION.md#check-compatibility-first).
+
+Back up first, update using your existing installation method and restart Home Assistant. See the [upgrade checklist](INSTALLATION.md#upgrade-in-place).
+
 ## 0.2.20 · Marketplace Quick Start
 
 - Added a six-step Quick Start to the README displayed in Marketplace.
@@ -17,4 +27,4 @@ Requires Home Assistant Core 2026.12.3 or later. Read the [upgrade checklist](IN
 
 A fresh installation through the [Marketplace custom link](INSTALLATION.md#marketplace-installation) on Core 2026.12.3 preserved all 27 component files, including LICENSE and NOTICE, across a restart. The test stopped at the Wireless Tags sign-in form.
 
-Fresh local installation and upgrades from 0.2.18 and 0.2.19b0 were checked on isolated Core 2026.12.3 with simulated service responses. The checks covered restart, account changes, entity continuity, dashboard references and recorded history. Live cloud behaviour, migration of a configured manual installation and Marketplace-managed version updates remain unverified.
+Fresh local installation and upgrades from 0.2.18 and 0.2.19b0 were checked on isolated Core 2026.12.3 with simulated service responses. The checks covered restart, account changes, entity continuity, dashboard references and recorded history. Subsequent checks on Core 2026.12.3 verified one manual 0.2.18 to Marketplace 0.2.19 migration and a separate Marketplace update from 0.2.19 to 0.2.20.

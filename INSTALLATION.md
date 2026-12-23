@@ -4,12 +4,27 @@
 
 ## Check compatibility first
 
-Use Home Assistant Core **2026.12.3 or later**. Only 2026.12.3 was tested. Check the version yourself even if a download is offered. The [Marketplace release rules](https://contributors.home-assistant.io/marketplace/guides/releases/) apply the minimum version to published releases. Wait for a published, compatible release before using the link. A branch or tag alone is insufficient.
+**Smart Wireless Tags 0.2.21 supports Home Assistant Core 2026.11.0 or later.** Set up the integration in the Home Assistant interface without YAML. Release 0.2.20 still requires Core 2026.12.3 or later. Check the [requirements of the release](https://contributors.home-assistant.io/marketplace/guides/releases/) you select, especially when installing manually.
+
+| Core version | Checks for 0.2.21 with simulated service responses |
+| --- | --- |
+| 2026.11.0 | Direct installation, setup, cloud push and restart. |
+| 2026.12.3 | Direct installation, upgrade from 0.2.20, restart, cloud push and recorded history. |
+
+The November Marketplace version checks ran offline with release metadata. We did not download 0.2.21 through Marketplace or test it with a live account. Other supported Core versions have not been individually verified.
 
 1. Back up Home Assistant, including configuration and history. Check that you can recover it. Keep a copy of any previous component outside `custom_components`. Protect all backups.
-2. Check existing clients. Smart Wireless Tags uses `wireless_tags`. The built-in `wirelesstag` is separate. If that client is running, use a different account. The integration cannot compare its credentials. Even separate accounts on a shared manager may interfere. Detection of another custom client, `wirelesstags`, blocks setup. Resolve the conflict first.
+2. [Check other clients](#using-more-than-one-client) before signing in. Smart Wireless Tags uses the domain `wireless_tags`.
 3. Moving from a different integration requires a plan for entities, dashboards, automations and history. These do not transfer automatically. If you already have `wireless_tags`, [upgrade in place](#upgrade-in-place).
 4. Choose a time when you can tolerate interrupted updates. Arrange independent monitoring for anything important. Proceed only if you accept the cloud connection and storage of credentials in Home Assistant.
+
+## Using more than one client
+
+In an earlier trial, Smart Wireless Tags and the built-in Wireless Sensor Tags integration (`wirelesstag`) ran in parallel. Each used a separate account on the same Tag Manager. Both received readings and events. Some changes arrived late. The cause of the delays was not established.
+
+Use a different account for each client. Sharing a login between clients is unsupported. Smart Wireless Tags cannot compare their credentials or guarantee independent sessions, even with different logins. Watch for sign-in failures and gaps in updates on both clients.
+
+A different custom integration uses `wirelesstags` (no underscore). Detecting that client blocks setup. Resolve the conflict before signing in. The built-in integration triggers advice only. A registry record from an old installation can also trigger that advice.
 
 ## Marketplace installation
 
@@ -22,9 +37,9 @@ The [Home Assistant Marketplace guide](https://www.home-assistant.io/integration
 3. Open the repository in Marketplace. Confirm the owner is **trevornicholls** and the integration is **Smart Wireless Tags**. Review the version and release notes, select **Install** and follow any restart prompt. If the expected release is missing, stop and check the repository and GitHub connection.
 4. The Wireless Tags sign-in form may open immediately. If it does, start at step 2 of [Connect your account](#connect-your-account). Otherwise start at step 1.
 
-## Local installation for a test instance
+## Manual installation
 
-These manual steps are separate from the verified Marketplace installation. Use the source archive for a published release or a verified component ZIP supplied with that release. Verify any supplied checksums before copying.
+Use the source archive for a [published release](https://github.com/trevornicholls/smart-wireless-tags/releases) or its component ZIP. Verify any supplied checksums before copying.
 
 1. Extract into a temporary directory. Find `custom_components/wireless_tags/manifest.json` in the extracted source.
 2. Copy just the complete `wireless_tags` directory into `custom_components` inside the Home Assistant configuration directory. Check for one copy at `custom_components/wireless_tags/manifest.json`, with the matching version.
@@ -49,8 +64,12 @@ To compare a different account, select **Switch account and preview tags**. **Ev
 ## Upgrade in place
 
 1. Read the [changelog](CHANGELOG.md) and make a recoverable backup. Keep your existing entry, devices and entity IDs. An existing title may still say **Wireless Tags**.
-2. Use the same installation method. For Marketplace, review the offered update and follow any restart request. For a manual installation, replace only the complete `custom_components/wireless_tags` folder with the verified new copy and restart. Avoid merging versions. A Marketplace update from one published version to another has not yet been tested.
+2. Use the same installation method. For Marketplace, review the offered update, install it and restart Home Assistant. For a manual installation, replace only the complete `custom_components/wireless_tags` folder with the verified new copy and restart. Avoid merging versions.
 3. Check the version, sign-in, device names, monitoring limits, entity IDs, history and dashboard references. Check for a newer tag report and normal updates. If anything is missing, keep the entry and [troubleshoot](SUPPORT.md) before deleting anything.
+
+We verified a Marketplace-managed update from 0.2.19 to 0.2.20 on Core 2026.12.3. **Refresh information** found the release. After restart, the existing setup resumed and updates continued. We have yet to verify scheduled update discovery.
+
+**Changing from manual to Marketplace?** Save the complete folder and a recoverable Home Assistant backup first. Check for local changes. Marketplace can remove them. Keep the existing entry, install from the verified repository and restart once. Cancel any new setup form without entering credentials. Repeat the checks above. Stop if you see a different owner, a conflict or a request to remove the existing setup. Restoring files alone cannot undo a change in Marketplace ownership.
 
 ## Recovery and removal
 
