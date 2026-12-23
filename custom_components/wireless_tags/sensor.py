@@ -27,9 +27,12 @@ class Reading(Channel, SensorEntity):
             unit, kind = "min", Class.DURATION
         self._attr_native_unit_of_measurement = unit
         self._attr_device_class = kind
+        if key.removeprefix("reported_") in MEASUREMENTS:
+            self._attr_suggested_display_precision = 1
+        elif key in ("voltage", "battery_threshold"):
+            self._attr_suggested_display_precision = 3
         if key in MEASUREMENTS:
             self._attr_state_class = SensorStateClass.MEASUREMENT
-            self._attr_suggested_display_precision = 1
         else:
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
         self._attr_entity_registry_enabled_default = key != "tx"

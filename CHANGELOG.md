@@ -1,5 +1,14 @@
 # Changes in Smart Wireless Tags
 
+## 0.2.22 · Clearer sensor readings
+
+- Snapshot humidity, temperature and illuminance now suggest one decimal place, matching the reported measurements in their native units. For example, 54.6307983398438% displays as 54.6% by default. Home Assistant keeps the full value and honours your display precision settings.
+- Battery voltage and the low battery threshold now suggest three decimal places in volts. You can distinguish 2.800 V from 2.610 V without changing how the low battery warning works.
+- Shorter labels distinguish reported readings from diagnostic snapshots marked “age unverified”. The last contact time tells you when the tag communicated, which can differ from when it took a measurement.
+- Entity IDs, units, history, statistics and update timing stay the same. Your own names take precedence.
+
+Requires Home Assistant Core 2026.11.0 or later. Back up first, keep the existing entry and follow the [upgrade checklist](INSTALLATION.md#upgrade-in-place).
+
 ## 0.2.21 · Support for Core 2026.11.0
 
 - The minimum supported Home Assistant Core version is now **2026.11.0**. Release 0.2.20 still requires Core 2026.12.3 or later.

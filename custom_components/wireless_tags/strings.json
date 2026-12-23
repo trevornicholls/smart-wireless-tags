@@ -178,7 +178,7 @@
         "name": "Account type"
       },
       "last_contact": {
-        "name": "Vendor last contact marker",
+        "name": "Vendor last contact",
         "state_attributes": {
           "maximum_silence_min": {
             "name": "Maximum silence (minutes)"
@@ -281,7 +281,7 @@
         }
       },
       "temperature": {
-        "name": "Latest reported temperature",
+        "name": "Reported temperature",
         "state_attributes": {
           "quality": {
             "name": "Quality"
@@ -298,7 +298,7 @@
         }
       },
       "reported_temperature": {
-        "name": "Snapshot temperature (age unverified)",
+        "name": "Temp · age unverified",
         "state_attributes": {
           "quality": {
             "name": "Quality"
@@ -326,7 +326,7 @@
         }
       },
       "humidity": {
-        "name": "Latest reported humidity",
+        "name": "Reported humidity",
         "state_attributes": {
           "quality": {
             "name": "Quality"
@@ -343,7 +343,7 @@
         }
       },
       "reported_humidity": {
-        "name": "Snapshot humidity (age unverified)",
+        "name": "Humidity · age unverified",
         "state_attributes": {
           "quality": {
             "name": "Quality"
@@ -371,7 +371,7 @@
         }
       },
       "illuminance": {
-        "name": "Latest reported illuminance",
+        "name": "Reported illuminance",
         "state_attributes": {
           "quality": {
             "name": "Quality"
@@ -388,7 +388,7 @@
         }
       },
       "reported_illuminance": {
-        "name": "Snapshot illuminance (age unverified)",
+        "name": "Light level · age unverified",
         "state_attributes": {
           "quality": {
             "name": "Quality"

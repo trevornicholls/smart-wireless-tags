@@ -2,7 +2,7 @@
 
 See when a tag last reported, check its battery and follow changes in Home Assistant. Smart Wireless Tags is an independent community integration for CAO Gadgets Wireless Sensor Tags. It has no affiliation with the manufacturer or Home Assistant.
 
-**0.2.21 · Home Assistant Core 2026.11.0 or later · English interface**
+**0.2.22 · Home Assistant Core 2026.11.0 or later · English interface**
 
 Set up Smart Wireless Tags in the Home Assistant interface. No YAML is required. If you use Core 2026.11, choose release 0.2.21 or later and check its requirements. Release 0.2.20 requires Core 2026.12.3 or later.
 
@@ -31,6 +31,8 @@ See the [full installation guide](https://github.com/trevornicholls/smart-wirele
 | What happened at an opening? | Check the monitoring role, reported state and contact time together. An armed sensor alone cannot tell you whether a door is closed. |
 
 Available information depends on the hardware, monitoring mode, account permissions and records returned by the service. You may only see part of a shared inventory. Home Assistant can record new readings. The integration does not import historical readings.
+
+**Reading the labels.** “Reported humidity” is the measurement used for statistics. “Humidity · age unverified” is the diagnostic snapshot. You can still see a snapshot when the reported reading is unavailable. Neither label guarantees a fresh sample. Check contact status and reading quality. For a different number of decimal places, open the entity settings and choose the display precision.
 
 ## Before you connect
 

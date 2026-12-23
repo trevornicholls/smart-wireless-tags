@@ -4,7 +4,7 @@
 
 ## Check compatibility first
 
-**Smart Wireless Tags 0.2.21 supports Home Assistant Core 2026.11.0 or later.** Set up the integration in the Home Assistant interface without YAML. Release 0.2.20 still requires Core 2026.12.3 or later. Check the [requirements of the release](https://contributors.home-assistant.io/marketplace/guides/releases/) you select, especially when installing manually.
+**Smart Wireless Tags 0.2.22 supports Home Assistant Core 2026.11.0 or later.** Set up the integration in the Home Assistant interface without YAML. Release 0.2.20 still requires Core 2026.12.3 or later. Check the [requirements of the release](https://contributors.home-assistant.io/marketplace/guides/releases/) you select, especially when installing manually.
 
 | Core version | Checks for 0.2.21 with simulated service responses |
 | --- | --- |
